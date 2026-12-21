@@ -1,0 +1,7 @@
+node_modules/
+artifacts/
+cache/
+types/
+deployments/*.json
+.env
+npm-debug.log

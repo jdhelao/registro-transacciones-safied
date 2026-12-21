@@ -1,0 +1,28 @@
+services:
+  nodo:
+    image: ghcr.io/foundry-rs/foundry:stable
+    user: root
+    command: ["anvil --host 0.0.0.0 --chain-id 31337 --state /datos/estado.json --state-interval 2"]
+    ports:
+      - "8546:8545"
+    volumes:
+      - cadena_safied:/datos
+    healthcheck:
+      test: ["CMD", "cast", "block-number"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  contrato:
+    build: .
+    image: registro-transacciones-safied:1.0
+    environment:
+      RPC_URL: http://nodo:8545
+    volumes:
+      - ./deployments:/app/deployments
+    depends_on:
+      nodo:
+        condition: service_healthy
+
+volumes:
+  cadena_safied:
